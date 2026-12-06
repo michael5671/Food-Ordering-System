@@ -15,6 +15,10 @@ public class Restaurant extends AggregateRoot<RestaurantId> {
         super.setId(builder.restaurantId);
     }
 
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public List<Product> getProducts() {
         return products;
     }
@@ -30,10 +34,6 @@ public class Restaurant extends AggregateRoot<RestaurantId> {
         private RestaurantId restaurantId;
 
         private Builder() {
-        }
-
-        public static Builder newBuilder() {
-            return new Builder();
         }
 
         public Builder products(List<Product> val) {

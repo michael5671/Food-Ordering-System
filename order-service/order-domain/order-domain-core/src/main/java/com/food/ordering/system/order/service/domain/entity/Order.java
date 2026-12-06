@@ -144,6 +144,10 @@ public class Order extends AggregateRoot<OrderId> {
         return items;
     }
 
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public TrackingId getTrackingId() {
         return trackingId;
     }
@@ -168,10 +172,6 @@ public class Order extends AggregateRoot<OrderId> {
         private List<String> failureMessages;
 
         private Builder() {
-        }
-
-        public static Builder newBuilder() {
-            return new Builder();
         }
 
         public Builder id(OrderId val) {
