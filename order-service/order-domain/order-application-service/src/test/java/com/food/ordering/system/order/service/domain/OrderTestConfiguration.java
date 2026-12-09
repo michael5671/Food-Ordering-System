@@ -1,5 +1,6 @@
 package com.food.ordering.system.order.service.domain;
 
+import com.food.ordering.system.order.service.domain.ports.output.ai.order.noteinterpreter.OrderNoteInterpreter;
 import com.food.ordering.system.order.service.domain.ports.output.message.publisher.payment.OrderCancelledPyamentRequestMessagePublisher;
 import com.food.ordering.system.order.service.domain.ports.output.message.publisher.payment.OrderCreatedPaymentRequestMessagePublisher;
 import com.food.ordering.system.order.service.domain.ports.output.message.publisher.restaturantapproval.OrderPaidRestaurantRquestMessagePublisher;
@@ -45,5 +46,10 @@ public class OrderTestConfiguration {
     @Bean
     public OrderDomainService orderDomainService(){
         return new OrderDomainServiceImpl();
+    }
+
+    @Bean
+    public OrderNoteInterpreter orderNoteInterpreter() {
+        return Mockito.mock(OrderNoteInterpreter.class);
     }
 }
