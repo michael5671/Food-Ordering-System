@@ -1,7 +1,7 @@
 package com.food.ordering.system.order.service.domain;
 
 import com.food.ordering.system.order.service.domain.dto.track.TrackOrderQuery;
-import com.food.ordering.system.order.service.domain.dto.track.TrackerOrderResponse;
+import com.food.ordering.system.order.service.domain.dto.track.TrackOrderResponse;
 import com.food.ordering.system.order.service.domain.entity.Order;
 import com.food.ordering.system.order.service.domain.exception.OrderNotFoundException;
 import com.food.ordering.system.order.service.domain.mapper.OrderDataMapper;
@@ -27,7 +27,7 @@ public class OrderTrackCommandHandler {
     }
 
     @Transactional(readOnly = true)
-    public TrackerOrderResponse trackerOrder(TrackOrderQuery trackOrderQuery){
+    public TrackOrderResponse trackerOrder(TrackOrderQuery trackOrderQuery){
         Optional<Order> orderResult = orderRepository.findbyTrackingId(new TrackingId(trackOrderQuery.getOrderTrackingId()));
         if(orderResult.isEmpty()){
             log.warn("Could not find order with tracking id: {}", trackOrderQuery.getOrderTrackingId());
