@@ -28,7 +28,7 @@ public class OrderTrackCommandHandler {
 
     @Transactional(readOnly = true)
     public TrackOrderResponse trackerOrder(TrackOrderQuery trackOrderQuery){
-        Optional<Order> orderResult = orderRepository.findbyTrackingId(new TrackingId(trackOrderQuery.getOrderTrackingId()));
+        Optional<Order> orderResult = orderRepository.findByTrackingId(new TrackingId(trackOrderQuery.getOrderTrackingId()));
         if(orderResult.isEmpty()){
             log.warn("Could not find order with tracking id: {}", trackOrderQuery.getOrderTrackingId());
             throw new OrderNotFoundException("Could not find order with tracking id: " + trackOrderQuery.getOrderTrackingId());
