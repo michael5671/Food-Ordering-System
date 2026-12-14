@@ -55,16 +55,16 @@ public class OrderApprovalEventKafkaPublisher implements RestaurantApprovalReque
 
             kafkaProducer.send(orderServiceConfigData.getRestaurantApprovalRequestTopicName(),
                     sagaId,
-                    restaurantApprovalRequestAvroModel).
-                    whenComplete(kafkaMessageHelper.getKafkaCallback(orderServiceConfigData.getRestaurantApprovalRequestTopicName(),
+                    restaurantApprovalRequestAvroModel)
+                    .whenComplete(kafkaMessageHelper.getKafkaCallback(orderServiceConfigData.getRestaurantApprovalRequestTopicName(),
                             restaurantApprovalRequestAvroModel,
                             orderApprovalOutboxMessage,
                             outboxCallback,
                             orderApprovalEventPayload.getOrderId(),
-                            "RestaurantApprovalRequestAvroModel"));
+                            "RestaurantApprovalRequestAvroModel"))
+                    .thenAccept(result -> log.info("OrderApprovalEventPayload sent to kafka for order id: {} and saga id: {}",
+                            restaurantApprovalRequestAvroModel.getOrderId(), sagaId));
 
-            log.info("OrderApprovalEventPayload sent to kafka for order id: {} and saga id: {}",
-                    restaurantApprovalRequestAvroModel.getOrderId(), sagaId);
         } catch (Exception e) {
             log.error("Error while sending OrderApprovalEventPayload to kafka for order id: {} and saga id: {}," +
                     " error: {}", orderApprovalEventPayload.getOrderId(), sagaId, e.getMessage());

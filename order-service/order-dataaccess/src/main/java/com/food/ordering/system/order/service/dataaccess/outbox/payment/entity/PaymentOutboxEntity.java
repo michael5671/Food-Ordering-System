@@ -3,9 +3,9 @@ package com.food.ordering.system.order.service.dataaccess.outbox.payment.entity;
 import com.food.ordering.system.domain.valueobject.OrderStatus;
 import com.food.ordering.system.outbox.OutboxStatus;
 import com.food.ordering.system.saga.SagaStatus;
-import jakarta.persistence.*;
 import lombok.*;
 
+import jakarta.persistence.*;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 import java.util.UUID;
@@ -25,6 +25,7 @@ public class PaymentOutboxEntity {
     private ZonedDateTime createdAt;
     private ZonedDateTime processedAt;
     private String type;
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     private String payload;
     @Enumerated(EnumType.STRING)
     private SagaStatus sagaStatus;

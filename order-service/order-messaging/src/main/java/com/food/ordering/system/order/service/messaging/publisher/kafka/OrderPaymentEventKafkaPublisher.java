@@ -4,10 +4,15 @@ import com.food.ordering.system.kafka.order.avro.model.PaymentRequestAvroModel;
 import com.food.ordering.system.kafka.producer.KafkaMessageHelper;
 import com.food.ordering.system.kafka.producer.service.KafkaProducer;
 import com.food.ordering.system.order.service.domain.config.OrderServiceConfigData;
+import com.food.ordering.system.order.service.domain.outbox.model.payment.OrderPaymentEventPayload;
+import com.food.ordering.system.order.service.domain.outbox.model.payment.OrderPaymentOutboxMessage;
+import com.food.ordering.system.order.service.domain.ports.output.message.publisher.payment.PaymentRequestMessagePublisher;
 import com.food.ordering.system.order.service.messaging.mapper.OrderMessagingDataMapper;
 import com.food.ordering.system.outbox.OutboxStatus;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+
+import java.util.function.BiConsumer;
 
 @Slf4j
 @Component
@@ -53,14 +58,14 @@ public class OrderPaymentEventKafkaPublisher implements PaymentRequestMessagePub
                             orderPaymentOutboxMessage,
                             outboxCallback,
                             orderPaymentEventPayload.getOrderId(),
-                            "PaymentRequestAvroModel"));
+                            "PaymentRequestAvroModel"))
+                    .thenAccept(result -> log.info("OrderPaymentEventPayload sent to Kafka for order id: {} and saga id: {}",
+                            orderPaymentEventPayload.getOrderId(), sagaId));
 
-            log.info("OrderPaymentEventPayload sent to Kafka for order id: {} and saga id: {}",
-                    orderPaymentEventPayload.getOrderId(), sagaId);
         } catch (Exception e) {
-            log.error("Error while sending OrderPaymentEventPayload" +
-                            " to kafka with order id: {} and saga id: {}, error: {}",
-                    orderPaymentEventPayload.getOrderId(), sagaId, e.getMessage());
+           log.error("Error while sending OrderPaymentEventPayload" +
+                           " to kafka with order id: {} and saga id: {}, error: {}",
+                   orderPaymentEventPayload.getOrderId(), sagaId, e.getMessage());
         }
 
 

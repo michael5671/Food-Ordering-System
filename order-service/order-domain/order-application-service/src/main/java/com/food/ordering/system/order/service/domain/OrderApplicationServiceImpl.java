@@ -26,11 +26,11 @@ class OrderApplicationServiceImpl implements OrderApplicationService {
 
     @Override
     public CreateOrderResponse createOrder(CreateOrderCommand createOrderCommand) {
-        return orderCreateCommandHandler.creatOrder(createOrderCommand);
+        return orderCreateCommandHandler.createOrder(createOrderCommand);
     }
 
     @Override
     public TrackOrderResponse trackOrder(TrackOrderQuery trackOrderQuery) {
-        return orderTrackCommandHandler.trackerOrder(trackOrderQuery);
+        return orderTrackCommandHandler.trackOrder(trackOrderQuery);
     }
 }

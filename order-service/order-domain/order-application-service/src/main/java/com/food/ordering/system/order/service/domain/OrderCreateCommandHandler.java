@@ -5,7 +5,6 @@ import com.food.ordering.system.order.service.domain.dto.create.CreateOrderRespo
 import com.food.ordering.system.order.service.domain.event.OrderCreatedEvent;
 import com.food.ordering.system.order.service.domain.mapper.OrderDataMapper;
 import com.food.ordering.system.order.service.domain.outbox.scheduler.PaymentOutboxHelper;
-import com.food.ordering.system.order.service.domain.ports.output.message.publisher.payment.OrderCreatedPaymentRequestMessagePublisher;
 import com.food.ordering.system.outbox.OutboxStatus;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -13,19 +12,19 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
-@Component
 @Slf4j
+@Component
 public class OrderCreateCommandHandler {
 
     private final OrderCreateHelper orderCreateHelper;
-
     private final OrderDataMapper orderDataMapper;
-
     private final PaymentOutboxHelper paymentOutboxHelper;
-
     private final OrderSagaHelper orderSagaHelper;
 
-    public OrderCreateCommandHandler(OrderCreateHelper orderCreateHelper, OrderDataMapper orderDataMapper, OrderCreatedPaymentRequestMessagePublisher orderCreatedPaymentRequestMessagePublisher, PaymentOutboxHelper paymentOutboxHelper, OrderSagaHelper orderSagaHelper) {
+    public OrderCreateCommandHandler(OrderCreateHelper orderCreateHelper,
+                                     OrderDataMapper orderDataMapper,
+                                     PaymentOutboxHelper paymentOutboxHelper,
+                                     OrderSagaHelper orderSagaHelper) {
         this.orderCreateHelper = orderCreateHelper;
         this.orderDataMapper = orderDataMapper;
         this.paymentOutboxHelper = paymentOutboxHelper;
@@ -33,14 +32,14 @@ public class OrderCreateCommandHandler {
     }
 
     @Transactional
-    public CreateOrderResponse creatOrder(CreateOrderCommand createOrderCommand){
+    public CreateOrderResponse createOrder(CreateOrderCommand createOrderCommand) {
         OrderCreatedEvent orderCreatedEvent = orderCreateHelper.persistOrder(createOrderCommand);
         log.info("Order is created with id: {}", orderCreatedEvent.getOrder().getId().getValue());
         CreateOrderResponse createOrderResponse = orderDataMapper.orderToCreateOrderResponse(orderCreatedEvent.getOrder(),
                 "Order created successfully");
 
         paymentOutboxHelper.savePaymentOutboxMessage(orderDataMapper
-                        .orderCreatedEventToOrderPaymentEventPayload(orderCreatedEvent),
+                .orderCreatedEventToOrderPaymentEventPayload(orderCreatedEvent),
                 orderCreatedEvent.getOrder().getOrderStatus(),
                 orderSagaHelper.orderStatusToSagaStatus(orderCreatedEvent.getOrder().getOrderStatus()),
                 OutboxStatus.STARTED,
@@ -50,5 +49,4 @@ public class OrderCreateCommandHandler {
 
         return createOrderResponse;
     }
-
 }

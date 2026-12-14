@@ -10,9 +10,9 @@ public class Restaurant extends AggregateRoot<RestaurantId> {
     private boolean active;
 
     private Restaurant(Builder builder) {
+        super.setId(builder.restaurantId);
         products = builder.products;
         active = builder.active;
-        super.setId(builder.restaurantId);
     }
 
     public static Builder builder() {
@@ -27,13 +27,17 @@ public class Restaurant extends AggregateRoot<RestaurantId> {
         return active;
     }
 
-
     public static final class Builder {
+        private RestaurantId restaurantId;
         private List<Product> products;
         private boolean active;
-        private RestaurantId restaurantId;
 
         private Builder() {
+        }
+
+        public Builder restaurantId(RestaurantId val) {
+            restaurantId = val;
+            return this;
         }
 
         public Builder products(List<Product> val) {
@@ -43,11 +47,6 @@ public class Restaurant extends AggregateRoot<RestaurantId> {
 
         public Builder active(boolean val) {
             active = val;
-            return this;
-        }
-
-        public Builder restaurantId(RestaurantId val) {
-            restaurantId = val;
             return this;
         }
 
